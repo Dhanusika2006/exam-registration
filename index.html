@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Registration System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #1d2671, #c33764);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .header {
+      background: #111827;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: #d1d5db;
+    }
+
+    .form-container {
+      padding: 35px;
+    }
+
+    .section-title {
+      margin-bottom: 20px;
+      color: #1f2937;
+      border-left: 5px solid #2563eb;
+      padding-left: 10px;
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 5px rgba(37,99,235,0.4);
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .subject-item {
+      background: #f3f4f6;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .reset-btn {
+      background: #ef4444;
+      color: white;
+    }
+
+    .reset-btn:hover {
+      background: #dc2626;
+    }
+
+    .success-box {
+      margin-top: 25px;
+      background: #dcfce7;
+      color: #166534;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+      .buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Online Exam Registration System</h1>
+      <p>Student Examination Registration Portal</p>
+    </div>
+
+    <div class="form-container">
+      <h2 class="section-title">Student Details</h2>
+
+      <form id="examForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Register Number</label>
+            <input type="text" id="regno" placeholder="Enter register number" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter email" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter mobile number" required>
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <select id="department" required>
+              <option value="">Select Department</option>
+              <option>CSE</option>
+              <option>IT</option>
+              <option>ECE</option>
+              <option>EEE</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Year</label>
+            <select id="year" required>
+              <option value="">Select Year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>Final Year</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 class="section-title">Exam Subject Selection</h2>
+
+        <div class="subjects">
+          <div class="subject-item">
+            <input type="checkbox" value="Data Structures"> Data Structures
+          </div>
+
+          <div class="subject-item">
+            <input type="checkbox" value="Python Programming"> Python Programming
+          </div>
+
+          <div class="subject-item">
+            <input type="checkbox" value="Database Management"> Database Management
+          </div>
+
+          <div class="subject-item">
+            <input type="checkbox" value="Web Technology"> Web Technology
+          </div>
+
+          <div class="subject-item">
+            <input type="checkbox" value="Artificial Intelligence"> Artificial Intelligence
+          </div>
+
+          <div class="subject-item">
+            <input type="checkbox" value="Cloud Computing"> Cloud Computing
+          </div>
+        </div>
+
+        <h2 class="section-title">Additional Information</h2>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea id="address" placeholder="Enter your address"></textarea>
+        </div>
+
+        <div class="buttons">
+          <button type="submit" class="submit-btn">Register Exam</button>
+          <button type="reset" class="reset-btn">Reset Form</button>
+        </div>
+      </form>
+
+      <div class="success-box" id="successMessage">
+        Exam Registration Completed Successfully!
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Online Exam Registration System | Designed for Students
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('examForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const checkedSubjects = document.querySelectorAll('input[type="checkbox"]:checked');
+
+      if (checkedSubjects.length === 0) {
+        alert('Please select at least one subject.');
+        return;
+      }
+
+      successMessage.style.display = 'block';
+
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+        form.reset();
+      }, 4000);
+    });
+  </script>
+
+</body>
+</html>
